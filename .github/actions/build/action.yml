@@ -57,13 +57,12 @@ runs:
       uses: mnicolas94/facticus-deploy/.github/actions/get-project-name@v0.6.51
     - name: Cache
       if: ${{ inputs.targetPlatform != 'Dummy' }}
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: Library
-        key: Library-${{ steps.project_name.outputs.projectNameNoSpaces }}-${{ inputs.targetPlatform }}
+        key: Library-${{ steps.project_name.outputs.projectNameNoSpaces }}-${{ inputs.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
         restore-keys: |
           Library-${{ steps.project_name.outputs.projectNameNoSpaces }}-
-          Library-
           
     - name: Build step
       if: ${{ inputs.targetPlatform != 'Dummy' }}
